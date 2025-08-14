@@ -6,7 +6,7 @@ import Marquee from "react-fast-marquee";
 
 export function TestimonialsMarqueeGrid() {
   return (
-    <div className="relative w-full max-w-7xl mx-auto px-4 md:px-8 pt-20 overflow-hidden h-full bg-white">
+    <div className="relative w-full max-w-7xl mx-auto px-4 md:px-8 pt-20 overflow-hidden h-full bg-white rounded-2xl">
       <div className="pb-20">
         <h1 className="pt-4 font-bold text-primary text-lg md:text-2xl">
           Trusted by Enterprise Leaders

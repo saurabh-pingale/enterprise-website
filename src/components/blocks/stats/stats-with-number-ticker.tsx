@@ -33,7 +33,7 @@ export function StatsWithNumberTicker() {
   ];
 
   return (
-    <section className="group/container relative mx-auto w-full max-w-7xl overflow-hidden bg-slate-950 rounded-3xl p-10 py-20">
+    <section className="group/container relative mx-auto w-full max-w-7xl overflow-hidden rounded-3xl p-10 py-20">
       {/* Subtle geometric background */}
       <div className="absolute inset-0 opacity-5">
         <div className="absolute top-10 left-10 w-32 h-32 border border-white/20 rounded-lg rotate-12" />

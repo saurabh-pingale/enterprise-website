@@ -10,12 +10,14 @@ interface Product {
   icon: React.ComponentType<{ size?: number; className?: string }>;
   gradient: string;
   textColor: string;
+  Link: string;
 }
 
 interface ProductCardProps {
   product: Product;
   index: number;
   isLarge?: boolean;
+  Link: string;
 }
 
 const ProductCard: React.FC<ProductCardProps> = ({ product, index, isLarge = false }) => {
@@ -61,13 +63,16 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, index, isLarge = fal
         </p>
 
         {/* Call to action */}
-        <motion.div
+        <motion.a
+          href={product.link || "#"}
+          target="_blank"
+          rel="noopener noreferrer"
           whileHover={{ x: 5 }}
           className="inline-flex items-center gap-2 text-emerald-600 font-semibold group/link cursor-pointer"
         >
           <span>Learn More</span>
           <ArrowRight size={16} className="transition-transform group-hover/link:translate-x-1" />
-        </motion.div>
+        </motion.a>
       </div>
 
       {/* Decorative element */}
@@ -82,21 +87,24 @@ export default function InHouseProductsShowcase() {
       name: "ReezoAI",
       description: "Advanced RAG Systems & LLM Applications. Cutting-edge retrieval-augmented generation technology that transforms how businesses interact with their data and knowledge bases.",
       icon: Brain,
+      Link:"http://reezoai.com",
       gradient: "bg-gradient-to-br from-emerald-500 to-emerald-600",
+      textColor: "text-white",
+    },
+    {
+      name: "BuzzAgent",
+      description: "Companion Agent adds trending and viral content to their socials autonomously and helps creators to grow visibility",
+      icon: DollarSign,
+      Link:"http://buzzagent.formpilot.org",
+      gradient: "bg-gradient-to-br from-blue-500 to-blue-600",
       textColor: "text-white"
     },
     {
-      name: "Solstrom",
+      name: "Supply Chain Management",
       description: "Blockchain Infrastructure & Smart Contracts. Secure, scalable blockchain solutions powering the next generation of decentralized applications.",
       icon: Blocks,
+      Link:"/",
       gradient: "bg-gradient-to-br from-slate-700 to-slate-800",
-      textColor: "text-white"
-    },
-    {
-      name: "PayLLM",
-      description: "Financial AI & Payment Intelligence. Revolutionary AI-powered payment processing with intelligent fraud detection and financial insights.",
-      icon: DollarSign,
-      gradient: "bg-gradient-to-br from-blue-500 to-blue-600",
       textColor: "text-white"
     }
   ];
@@ -133,14 +141,16 @@ export default function InHouseProductsShowcase() {
           <ProductCard 
             product={products[0]} 
             index={0} 
-            isLarge={true} 
+            isLarge={true}
+            Link={products[0]}
           />
 
           {/* Solstrom and PayLLM - Smaller cards */}
           <div className="space-y-6 lg:space-y-8">
             <ProductCard 
               product={products[1]} 
-              index={1} 
+              index={1}
+              Link={products[1]}
             />
             <ProductCard 
               product={products[2]} 

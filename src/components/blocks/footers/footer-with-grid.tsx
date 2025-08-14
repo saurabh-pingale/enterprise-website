@@ -12,8 +12,8 @@ export function FooterWithGrid() {
       <div className="mx-auto max-w-7xl px-4 py-16 md:px-8">
         {/* Company Info Section */}
         <div className="border-b border-slate-700 pb-12 mb-12">
-          <div className="mb-8 max-w-2xl">
-            <Logo className="justify-start" />
+          <div className="max-w-2xl">
+            <LogoFooter className="justify-start" />
             <p className="mb-6 text-base text-slate-300 leading-relaxed">
               Leading enterprise technology solutions provider specializing in AI, blockchain, and digital transformation. 
               We help Fortune 500 companies modernize their operations with cutting-edge technology and strategic consulting.
@@ -52,114 +52,8 @@ export function FooterWithGrid() {
           </div>
         </div>
 
-        {/* Links Grid */}
-        <div className="grid grid-cols-2 gap-8 md:grid-cols-5">
-          {/* Services */}
-          <ul className="text-base">
-            <li className="mb-4 text-sm font-bold text-white">
-              Services
-            </li>
-            {SERVICES.map((item, idx) => (
-              <li key={"services" + idx} className="mb-3 text-sm">
-                <Link
-                  href={item.href}
-                  className="text-slate-400 hover:text-emerald-400 transition-colors"
-                >
-                  {item.title}
-                </Link>
-              </li>
-            ))}
-          </ul>
-
-          {/* Products */}
-          <ul className="text-base">
-            <li className="mb-4 text-sm font-bold text-white">
-              Products
-            </li>
-            {PRODUCTS.map((item, idx) => (
-              <li key={"products" + idx} className="mb-3 text-sm">
-                <Link
-                  href={item.href}
-                  className="text-slate-400 hover:text-emerald-400 transition-colors"
-                >
-                  {item.title}
-                </Link>
-              </li>
-            ))}
-          </ul>
-
-          {/* Industries */}
-          <ul className="text-base">
-            <li className="mb-4 text-sm font-bold text-white">
-              Industries
-            </li>
-            {INDUSTRIES.map((item, idx) => (
-              <li key={"industries" + idx} className="mb-3 text-sm">
-                <Link
-                  href={item.href}
-                  className="text-slate-400 hover:text-emerald-400 transition-colors"
-                >
-                  {item.title}
-                </Link>
-              </li>
-            ))}
-          </ul>
-
-          {/* Company */}
-          <ul className="text-base">
-            <li className="mb-4 text-sm font-bold text-white">
-              Company
-            </li>
-            {COMPANY.map((item, idx) => (
-              <li key={"company" + idx} className="mb-3 text-sm">
-                <Link
-                  href={item.href}
-                  className="text-slate-400 hover:text-emerald-400 transition-colors"
-                >
-                  {item.title}
-                </Link>
-              </li>
-            ))}
-          </ul>
-
-          {/* Social & Connect */}
-          <div>
-            <h3 className="mb-4 text-sm font-bold text-white">Connect</h3>
-            <div className="flex flex-col gap-3">
-              <Link
-                href="https://linkedin.com/company/formpilot"
-                className="flex items-center gap-2 text-slate-400 hover:text-emerald-400 transition-colors text-sm"
-              >
-                <Linkedin className="h-4 w-4" />
-                LinkedIn
-              </Link>
-              <Link
-                href="https://twitter.com/formpilot"
-                className="flex items-center gap-2 text-slate-400 hover:text-emerald-400 transition-colors text-sm"
-              >
-                <Twitter className="h-4 w-4" />
-                Twitter
-              </Link>
-              <Link
-                href="https://github.com/formpilot"
-                className="flex items-center gap-2 text-slate-400 hover:text-emerald-400 transition-colors text-sm"
-              >
-                <Github className="h-4 w-4" />
-                GitHub
-              </Link>
-              <Link
-                href="mailto:contact@formpilot.org"
-                className="flex items-center gap-2 text-slate-400 hover:text-emerald-400 transition-colors text-sm"
-              >
-                <Mail className="h-4 w-4" />
-                Contact
-              </Link>
-            </div>
-          </div>
-        </div>
-
         {/* Bottom Section */}
-        <div className="border-t border-slate-700 pt-8 mt-12">
+        <div className="border-slate-700">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
             <p className="text-sm text-slate-400">
               &copy; {new Date().getFullYear()} Formpilot. All Rights Reserved.
@@ -170,9 +64,6 @@ export function FooterWithGrid() {
               </Link>
               <Link href="/terms" className="text-slate-400 hover:text-emerald-400 transition-colors">
                 Terms of Service
-              </Link>
-              <Link href="/cookies" className="text-slate-400 hover:text-emerald-400 transition-colors">
-                Cookie Policy
               </Link>
               <Link href="/security" className="text-slate-400 hover:text-emerald-400 transition-colors">
                 Security
@@ -217,7 +108,7 @@ const COMPANY = [
   { title: "News", href: "/news" },
 ];
 
-const Logo = ({ className }: { className?: string }) => {
+const LogoFooter = ({ className }: { className?: string }) => {
   return (
     <Link
       href="/"
@@ -226,12 +117,7 @@ const Logo = ({ className }: { className?: string }) => {
         className
       )}
     >
-      <div className="relative flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-600 text-sm text-white antialiased">
-        <div className="absolute inset-x-0 -top-10 h-10 w-full rounded-full bg-emerald-400/20 blur-xl" />
-        <div className="relative z-20 text-lg font-bold">
-          F
-        </div>
-      </div>
+      <Logo />
       <div className="flex items-center gap-3">
         <span className="text-xl font-bold text-white">FormPilot</span>
         <div className="rounded-full border border-emerald-600 bg-emerald-600/10 px-2 py-0.5 text-xs font-semibold text-emerald-400">
@@ -239,5 +125,81 @@ const Logo = ({ className }: { className?: string }) => {
         </div>
       </div>
     </Link>
+  );
+};
+
+const Logo = () => {
+  return (
+    <svg
+      width="40"
+      height="39"
+      viewBox="0 0 40 39"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className="h-8 w-8 object-contain"
+    >
+      <path
+        d="M23.0384 38H14.4499L23.0384 16.0387H30.4115L39 38H30.4115L26.6844 27.2581L23.0384 38Z"
+        fill="url(#paint0_linear_254_127)"
+      />
+      <path
+        d="M10.5608 38H1L14.936 1H25.226L29.1962 12.2989H20.2836L10.5608 38Z"
+        fill="url(#paint1_linear_254_127)"
+      />
+      <path
+        d="M23.0384 38H14.4499L23.0384 16.0387H30.4115L39 38H30.4115L26.6844 27.2581L23.0384 38Z"
+        stroke="url(#paint2_linear_254_127)"
+      />
+      <path
+        d="M10.5608 38H1L14.936 1H25.226L29.1962 12.2989H20.2836L10.5608 38Z"
+        stroke="url(#paint3_linear_254_127)"
+      />
+      <defs>
+        <linearGradient
+          id="paint0_linear_254_127"
+          x1="5.27928"
+          y1="4.36364"
+          x2="31.5269"
+          y2="52.4504"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop stopColor="rgb(16, 185, 129)" />
+          <stop offset="1" stopColor="rgb(16, 185, 129)" stopOpacity="0.3" />
+        </linearGradient>
+        <linearGradient
+          id="paint1_linear_254_127"
+          x1="5.27928"
+          y1="4.36364"
+          x2="31.5269"
+          y2="52.4504"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop stopColor="rgb(16, 185, 129)" />
+          <stop offset="1" stopColor="rgb(16, 185, 129)" stopOpacity="0.3" />
+        </linearGradient>
+        <linearGradient
+          id="paint2_linear_254_127"
+          x1="8.27241"
+          y1="32.7052"
+          x2="32.6629"
+          y2="18.9511"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop stopColor="white" stopOpacity="0.5" />
+          <stop offset="1" stopOpacity="0" />
+        </linearGradient>
+        <linearGradient
+          id="paint3_linear_254_127"
+          x1="8.27241"
+          y1="32.7052"
+          x2="32.6629"
+          y2="18.9511"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop stopColor="white" stopOpacity="0.5" />
+          <stop offset="1" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+    </svg>
   );
 };

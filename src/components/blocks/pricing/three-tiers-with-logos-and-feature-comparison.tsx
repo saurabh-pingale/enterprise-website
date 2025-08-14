@@ -2,7 +2,30 @@ import { Fragment } from 'react'
 import { CheckIcon, MinusIcon, PlusIcon } from '@heroicons/react/16/solid'
 import { Tab, TabGroup, TabList, TabPanel, TabPanels } from '@headlessui/react'
 
-const tiers = [
+interface Highlight {
+  description: string;
+  disabled?: boolean;
+}
+
+interface Tier {
+  name: string;
+  description: string;
+  priceMonthly: string;
+  href: string;
+  highlights: Highlight[];
+}
+
+interface Feature {
+  name: string;
+  tiers: Record<string, boolean | string>;
+}
+
+interface Section {
+  name: string;
+  features: Feature[];
+}
+
+const tiers: Tier[] = [
   {
     name: 'Starter',
     description: 'Everything you need to get started.',
@@ -46,7 +69,8 @@ const tiers = [
     ],
   },
 ]
-const sections = [
+
+const sections: Section[] = [
   {
     name: 'Features',
     features: [
@@ -225,26 +249,33 @@ export default function ThreeTiersWithLogosAndFeatureComparison() {
                   </th>
                   {tiers.map((tier) => (
                     <td key={tier.name} className="p-4 max-sm:text-center">
-                      {typeof feature.tiers[tier.name] === 'string' ? (
-                        <>
-                          <span className="sr-only">{tier.name} includes:</span>
-                          <span className="text-sm/6 text-gray-950">{feature.tiers[tier.name]}</span>
-                        </>
-                      ) : (
-                        <>
-                          {feature.tiers[tier.name] === true ? (
-                            <CheckIcon aria-hidden="true" className="inline-block size-4 fill-green-600" />
-                          ) : (
-                            <MinusIcon aria-hidden="true" className="inline-block size-4 fill-gray-400" />
-                          )}
+                      {(() => {
+                        const tierValue = feature.tiers[tier.name];
+                        if (typeof tierValue === 'string') {
+                          return (
+                            <>
+                              <span className="sr-only">{tier.name} includes:</span>
+                              <span className="text-sm/6 text-gray-950">{tierValue}</span>
+                            </>
+                          );
+                        } else {
+                          return (
+                            <>
+                              {tierValue === true ? (
+                                <CheckIcon aria-hidden="true" className="inline-block size-4 fill-green-600" />
+                              ) : (
+                                <MinusIcon aria-hidden="true" className="inline-block size-4 fill-gray-400" />
+                              )}
 
-                          <span className="sr-only">
-                            {feature.tiers[tier.name] === true
-                              ? `Included in ${tier.name}`
-                              : `Not included in ${tier.name}`}
-                          </span>
-                        </>
-                      )}
+                              <span className="sr-only">
+                                {tierValue === true
+                                  ? `Included in ${tier.name}`
+                                  : `Not included in ${tier.name}`}
+                              </span>
+                            </>
+                          );
+                        }
+                      })()}
                     </td>
                   ))}
                 </tr>
@@ -285,19 +316,24 @@ export default function ThreeTiersWithLogosAndFeatureComparison() {
                         >
                           <dt className="text-sm/6 font-normal text-gray-600">{feature.name}</dt>
                           <dd className="text-center">
-                            {typeof feature.tiers[tier.name] === 'string' ? (
-                              <span className="text-sm/6 text-gray-950">{feature.tiers[tier.name]}</span>
-                            ) : (
-                              <>
-                                {feature.tiers[tier.name] === true ? (
-                                  <CheckIcon aria-hidden="true" className="inline-block size-4 fill-green-600" />
-                                ) : (
-                                  <MinusIcon aria-hidden="true" className="inline-block size-4 fill-gray-400" />
-                                )}
+                            {(() => {
+                              const tierValue = feature.tiers[tier.name];
+                              if (typeof tierValue === 'string') {
+                                return <span className="text-sm/6 text-gray-950">{tierValue}</span>;
+                              } else {
+                                return (
+                                  <>
+                                    {tierValue === true ? (
+                                      <CheckIcon aria-hidden="true" className="inline-block size-4 fill-green-600" />
+                                    ) : (
+                                      <MinusIcon aria-hidden="true" className="inline-block size-4 fill-gray-400" />
+                                    )}
 
-                                <span className="sr-only">{feature.tiers[tier.name] === true ? 'Yes' : 'No'}</span>
-                              </>
-                            )}
+                                    <span className="sr-only">{tierValue === true ? 'Yes' : 'No'}</span>
+                                  </>
+                                );
+                              }
+                            })()}
                           </dd>
                         </div>
                       ))}

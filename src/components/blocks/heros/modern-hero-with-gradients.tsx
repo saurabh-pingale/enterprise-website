@@ -33,7 +33,7 @@ export function ModernHeroWithGradients() {
           <SideLines />
           <VideoBackgroundPattern />
 
-          <div className="relative z-20 flex flex-col items-center justify-center overflow-hidden rounded-3xl p-4 md:p-12">
+          <div className="relative z-20 flex flex-col items-center justify-center overflow-hidden rounded-3xl">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -78,14 +78,6 @@ export function ModernHeroWithGradients() {
               >
                 <span className="relative z-10">Explore Our Solutions</span>
                 <div className="absolute inset-0 bg-gradient-to-r from-emerald-600 to-emerald-400 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-              </Link>
-              
-              <Link
-                href="#"
-                className="group flex items-center gap-2 rounded-full border border-slate-600 bg-slate-800/50 px-8 py-3 text-center text-base text-slate-200 backdrop-blur-sm transition-all duration-300 hover:bg-slate-700/50 hover:border-slate-500 font-[var(--font-inter)]"
-              >
-                <Play className="h-4 w-4" />
-                Watch Demo
               </Link>
             </motion.div>
           </div>

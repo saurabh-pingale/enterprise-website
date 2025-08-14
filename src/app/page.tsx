@@ -18,7 +18,6 @@ export default function HomePage() {
       <AIExpertiseSection />
       <StatsWithNumberTicker />
       <TestimonialsMarqueeGrid />
-      <ContactFormGridWithDetails />
       <FooterWithGrid />
     </main>
   );

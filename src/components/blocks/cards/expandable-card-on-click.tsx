@@ -57,7 +57,7 @@ export function ExpandableCardOnClick() {
 
   const ref = useRef<HTMLDivElement>(null);
 
-  useOutsideClick(ref, () => {
+  useOutsideClick(ref as React.RefObject<HTMLDivElement>, () => {
     setActive(null);
   });
 

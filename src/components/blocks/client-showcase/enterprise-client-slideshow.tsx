@@ -20,12 +20,12 @@ const clients: Client[] = [
     id: "vitaura",
     name: "Vitaura",
     logo: "VITAURA",
-    description: "AI-powered healthcare transformation platform enabling predictive diagnostics and personalized treatment plans.",
-    project: "AI Healthcare Transformation",
+    description: "AI-powered enterprise transformation platform leveraging ML and automation to drive measurable growth for organizations.",
+    project: "AI Enterprise Transformation",
     metrics: [
-      { label: "Diagnostic Accuracy", value: "97%" },
-      { label: "Treatment Time Reduced", value: "40%" },
-      { label: "Patient Satisfaction", value: "95%" }
+      { label: "Accuracy", value: "97%" },
+      { label: "Time Reduced", value: "40%" },
+      { label: "Satisfaction", value: "95%" }
     ]
   },
   {
